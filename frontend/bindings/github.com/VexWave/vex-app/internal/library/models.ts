@@ -30,6 +30,10 @@ export interface DeleteTrackParams {
     "id": string;
 }
 
+export interface DismissSuggestionParams {
+    "id": string;
+}
+
 export interface EditArtistParams {
     "id": number;
     "name"?: string;
@@ -54,6 +58,7 @@ export interface Library {
     "tracks": Track[] | null;
     "artists": Artist[] | null;
     "playlists": Playlist[] | null;
+    "suggestions": Suggestion[] | null;
 }
 
 export interface Playlist {
@@ -61,6 +66,12 @@ export interface Playlist {
     "name": string;
     "trackIds": string[] | null;
     "imageUrl"?: string;
+}
+
+export interface Suggestion {
+    "id": string;
+    "trackId": string;
+    "playlistId": number;
 }
 
 export interface Track {

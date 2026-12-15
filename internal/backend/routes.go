@@ -87,6 +87,11 @@ func (c *Client) DeletePlaylist(ctx context.Context, b DeleteByID) error {
 	return err
 }
 
+func (c *Client) DismissSuggestion(ctx context.Context, b DismissSuggestion) error {
+	_, err := call(ctx, c, routeDismissSuggestion, "Dismissing the suggestion", b)
+	return err
+}
+
 func (c *Client) PostTrack(ctx context.Context, body Stream) error {
 	return reachable("Upload", routePostTrack.do(ctx, c, body, nil, "Upload"))
 }

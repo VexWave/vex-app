@@ -6,6 +6,8 @@ import {
 	TrackEditItem,
 	TrackPlaylistsSubmenu,
 } from "@/components/TrackMenuItems";
+import { SuggestionChip } from "@/components/SuggestionChip";
+import type { TrackSuggestion } from "@/components/SuggestionChip";
 import { TrackRow } from "@/components/TrackRow";
 import { ContextMenuSeparator } from "@/components/ui/context-menu";
 import type { RemoteArtist, RemotePlaylist } from "@/api/types";
@@ -25,6 +27,9 @@ export const LibraryTrackRow = memo(function LibraryTrackRow({
 	onTogglePlaylist,
 	onNewPlaylist,
 	onOpenArtist,
+	suggestion,
+	onAcceptSuggestion,
+	onDismissSuggestion,
 }: {
 	track: Track;
 	index: number;
@@ -43,6 +48,9 @@ export const LibraryTrackRow = memo(function LibraryTrackRow({
 	) => void;
 	onNewPlaylist: (track: Track) => void;
 	onOpenArtist: (artistId: number) => void;
+	suggestion: TrackSuggestion | undefined;
+	onAcceptSuggestion: (suggestion: TrackSuggestion) => void;
+	onDismissSuggestion: (suggestion: TrackSuggestion) => void;
 }) {
 	return (
 		<TrackRow
@@ -52,6 +60,15 @@ export const LibraryTrackRow = memo(function LibraryTrackRow({
 			showBars={showBars}
 			onPlay={() => onPlay(index)}
 			menuClassName="w-44"
+			aside={
+				suggestion && (
+					<SuggestionChip
+						suggestion={suggestion}
+						onAccept={onAcceptSuggestion}
+						onDismiss={onDismissSuggestion}
+					/>
+				)
+			}
 			menu={
 				<>
 					<TrackEditItem onSelect={() => onEdit(track)} />

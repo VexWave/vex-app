@@ -218,6 +218,12 @@ export class PlaylistService extends LibraryView<PlaylistsState> {
 		else this.fail(result.error);
 	}
 
+	async dismissSuggestion(id: string): Promise<void> {
+		const result = await mutate(() => backend.Library.DismissSuggestion({ id }));
+		if (result.ok) void libraryData.refresh();
+		else this.fail(result.error);
+	}
+
 	private byId(playlistId: number): RemotePlaylist | undefined {
 		return this.snapshot.playlists.find(
 			(playlist) => playlist.id === playlistId,

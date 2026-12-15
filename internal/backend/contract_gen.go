@@ -40,6 +40,10 @@ type DeleteTrack struct {
 	ID string `json:"id"`
 }
 
+type DismissSuggestion struct {
+	ID string `json:"id"`
+}
+
 type EditArtist struct {
 	ID    int32            `json:"id"`
 	Name  string           `json:"name,omitzero"`
@@ -72,9 +76,10 @@ type Artist struct {
 }
 
 type Data struct {
-	Tracks    []Track    `json:"tracks"`
-	Artists   []Artist   `json:"artists"`
-	Playlists []Playlist `json:"playlists"`
+	Tracks      []Track      `json:"tracks"`
+	Artists     []Artist     `json:"artists"`
+	Playlists   []Playlist   `json:"playlists"`
+	Suggestions []Suggestion `json:"suggestions"`
 }
 
 type Playlist struct {
@@ -82,6 +87,12 @@ type Playlist struct {
 	Name     string   `json:"name"`
 	TrackIDs []string `json:"trackIds"`
 	ImageURL string   `json:"imageUrl,omitzero"`
+}
+
+type Suggestion struct {
+	ID         string `json:"id"`
+	TrackID    string `json:"trackId"`
+	PlaylistID int32  `json:"playlistId"`
 }
 
 type Track struct {
@@ -97,15 +108,16 @@ type LoginResponse struct {
 }
 
 var (
-	routeLogin          = route[Login, LoginResponse]{"POST", "/login", NoPayload}
-	routeGetData        = route[NoBody, Data]{"GET", "/data", NoPayload}
-	routePostTrack      = route[CreateTrack, NoBody]{"POST", "/postTrack", Audio}
-	routeEditTrack      = route[EditTrack, NoBody]{"POST", "/editTrack", Image}
-	routeDeleteTrack    = route[DeleteTrack, NoBody]{"POST", "/deleteTrack", NoPayload}
-	routePostArtist     = route[CreateArtist, NoBody]{"POST", "/postArtist", Image}
-	routeEditArtist     = route[EditArtist, NoBody]{"POST", "/editArtist", Image}
-	routeDeleteArtist   = route[DeleteByID, NoBody]{"POST", "/deleteArtist", NoPayload}
-	routePostPlaylist   = route[CreatePlaylist, NoBody]{"POST", "/postPlaylist", Image}
-	routeEditPlaylist   = route[EditPlaylist, NoBody]{"POST", "/editPlaylist", Image}
-	routeDeletePlaylist = route[DeleteByID, NoBody]{"POST", "/deletePlaylist", NoPayload}
+	routeLogin             = route[Login, LoginResponse]{"POST", "/login", NoPayload}
+	routeGetData           = route[NoBody, Data]{"GET", "/data", NoPayload}
+	routePostTrack         = route[CreateTrack, NoBody]{"POST", "/postTrack", Audio}
+	routeEditTrack         = route[EditTrack, NoBody]{"POST", "/editTrack", Image}
+	routeDeleteTrack       = route[DeleteTrack, NoBody]{"POST", "/deleteTrack", NoPayload}
+	routePostArtist        = route[CreateArtist, NoBody]{"POST", "/postArtist", Image}
+	routeEditArtist        = route[EditArtist, NoBody]{"POST", "/editArtist", Image}
+	routeDeleteArtist      = route[DeleteByID, NoBody]{"POST", "/deleteArtist", NoPayload}
+	routePostPlaylist      = route[CreatePlaylist, NoBody]{"POST", "/postPlaylist", Image}
+	routeEditPlaylist      = route[EditPlaylist, NoBody]{"POST", "/editPlaylist", Image}
+	routeDeletePlaylist    = route[DeleteByID, NoBody]{"POST", "/deletePlaylist", NoPayload}
+	routeDismissSuggestion = route[DismissSuggestion, NoBody]{"POST", "/dismissSuggestion", NoPayload}
 )

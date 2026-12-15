@@ -22,6 +22,7 @@ export function TrackRow({
 	menu,
 	menuClassName,
 	dragHandle,
+	aside,
 }: {
 	track: Track;
 	position: number;
@@ -31,6 +32,7 @@ export function TrackRow({
 	menu: ReactNode;
 	menuClassName?: string;
 	dragHandle?: ReactNode;
+	aside?: ReactNode;
 }) {
 	return (
 		<ContextMenu>
@@ -83,6 +85,7 @@ export function TrackRow({
 							{track.album ? ` · ${track.album}` : ""}
 						</p>
 					</div>
+					{aside}
 					<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
 						{formatTime(track.durationSec)}
 					</span>

@@ -86,6 +86,8 @@ export const DeleteByIdRequest = z.object({ id: z.int32() });
 
 export const DeleteTrackRequest = z.object({ id: z.uuid() });
 
+export const DismissSuggestionRequest = z.object({ id: z.uuid() });
+
 // --- Responses ---
 
 export const TrackResponse = z.object({
@@ -110,6 +112,12 @@ export const PlaylistResponse = z.object({
   imageUrl: z.string().optional(),
 });
 
+export const SuggestionResponse = z.object({
+  id: z.uuid(),
+  trackId: z.uuid(),
+  playlistId: z.int32(),
+});
+
 export const DataResponse = z.object({
   // Oldest first; a uuid carries no order of its own.
   tracks: z.array(TrackResponse),
@@ -117,6 +125,7 @@ export const DataResponse = z.object({
   // `tracks` — including artists no track references.
   artists: z.array(ArtistResponse),
   playlists: z.array(PlaylistResponse),
+  suggestions: z.array(SuggestionResponse),
 });
 
 // Produced by the request pipeline, not by any endpoint.
@@ -304,6 +313,19 @@ export const ApiContract = c.router(
       },
       summary:
         "Delete a playlist owned by the requesting user (tracks are kept)",
+    },
+    dismissSuggestion: {
+      method: "POST",
+      path: "/dismissSuggestion",
+      body: DismissSuggestionRequest,
+      responses: {
+        200: z.string(),
+        401: z.string(),
+        404: z.string(),
+        ...BodyTooLarge,
+        ...RateLimited,
+      },
+      summary: "Dismiss a suggestion for good; it is never made again",
     },
     // Servers must answer `Range` with a verbatim, un-encoded `206`. Streaming
     // consumers fetch this via `trackAudioPath` rather than the ts-rest client,

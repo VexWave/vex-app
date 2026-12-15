@@ -13,6 +13,7 @@ export class LibraryData extends Store<LibraryDataState> {
 		tracks: [],
 		artists: [],
 		playlists: [],
+		suggestions: [],
 		loading: false,
 		error: null,
 	};
@@ -29,6 +30,7 @@ export class LibraryData extends Store<LibraryDataState> {
 					tracks: [],
 					artists: [],
 					playlists: [],
+					suggestions: [],
 					loading: false,
 					error: null,
 				});
@@ -54,6 +56,7 @@ export class LibraryData extends Store<LibraryDataState> {
 			tracks: result.tracks,
 			artists: result.artists,
 			playlists: result.playlists,
+			suggestions: result.suggestions,
 			loading: false,
 			error: null,
 		});

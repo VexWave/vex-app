@@ -22,6 +22,7 @@ import type {
 	DeleteArtistParams,
 	DeletePlaylistParams,
 	DeleteTrackParams,
+	DismissSuggestionParams,
 	DownloadTrackParams,
 	EditArtistParams,
 	EditPlaylistParams,
@@ -63,6 +64,7 @@ interface Backend {
 		CreatePlaylist(p: CreatePlaylistParams): Promise<void>;
 		EditPlaylist(p: EditPlaylistParams): Promise<void>;
 		DeletePlaylist(p: DeletePlaylistParams): Promise<void>;
+		DismissSuggestion(p: DismissSuggestionParams): Promise<void>;
 	};
 	Upload: {
 		Pick(): Promise<StagedFile[]>;

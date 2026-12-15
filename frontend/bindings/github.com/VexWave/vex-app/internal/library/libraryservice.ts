@@ -29,6 +29,10 @@ export function DeleteTrack(p: $models.DeleteTrackParams): $CancellablePromise<v
     return $Call.ByID(3414876222, p);
 }
 
+export function DismissSuggestion(p: $models.DismissSuggestionParams): $CancellablePromise<void> {
+    return $Call.ByID(4265664228, p);
+}
+
 export function EditArtist(p: $models.EditArtistParams): $CancellablePromise<void> {
     return $Call.ByID(474945683, p);
 }

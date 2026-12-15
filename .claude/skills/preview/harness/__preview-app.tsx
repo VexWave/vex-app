@@ -23,6 +23,7 @@ import { artistService } from "@/api/ArtistService";
 import { binaryService } from "@/api/BinaryService";
 import { discoverService } from "@/api/DiscoverService";
 import { importService } from "@/api/ImportService";
+import { libraryData } from "@/api/LibraryData";
 import { libraryService } from "@/api/LibraryService";
 import { navigationService } from "@/api/NavigationService";
 import { playlistService } from "@/api/PlaylistService";
@@ -38,6 +39,7 @@ import type { ArtistsState } from "@/api/ArtistService";
 import type { BinariesState } from "@/api/BinaryService";
 import type { DiscoverState } from "@/api/DiscoverService";
 import type { ImportJob } from "@/api/ImportService";
+import type { LibraryDataState } from "@/api/LibraryData";
 import type { LibraryState } from "@/api/LibraryService";
 import type { MainViewName } from "@/api/NavigationService";
 import type { PlaylistsState } from "@/api/PlaylistService";
@@ -107,6 +109,11 @@ const PLAYLISTS = [
 	{ id: 1, name: "Late Drive", trackIds: ["track-1", "track-4"], imageUrl: cover("#a855f7", "#6d28d9") },
 	{ id: 2, name: "Deep Work", trackIds: ["track-3", "track-6"], imageUrl: cover("#22d3ee", "#0e7490") },
 	{ id: 3, name: "Sunday Morning", trackIds: ["track-2", "track-5"], imageUrl: cover("#fbbf24", "#b45309") },
+];
+
+const SUGGESTIONS = [
+	{ id: "suggestion-1", trackId: "track-7", playlistId: 3 },
+	{ id: "suggestion-2", trackId: "track-9", playlistId: 2 },
 ];
 
 const SEARCH_QUERY = "nova halcyon";
@@ -286,6 +293,15 @@ const BINARIES: BinariesState = {
 
 const LIBRARY_STATE: LibraryState = { tracks: TRACKS, loading: false, error: null };
 
+const LIBRARY_DATA: LibraryDataState = {
+	tracks: [],
+	artists: [],
+	playlists: PLAYLISTS,
+	suggestions: SUGGESTIONS,
+	loading: false,
+	error: null,
+};
+
 const PLAYLISTS_STATE: PlaylistsState = {
 	playlists: PLAYLISTS,
 	loading: false,
@@ -326,6 +342,7 @@ const PLAYER_STATE: PlayerState = {
 sessionService.getSnapshot = () => SESSION;
 binaryService.getSnapshot = () => BINARIES;
 libraryService.getSnapshot = () => LIBRARY_STATE;
+libraryData.getSnapshot = () => LIBRARY_DATA;
 libraryService.getRemote = (id: string) => REMOTE_BY_ID.get(id);
 // The indices the playlist and artist views project the library through. They
 // are built in `LibraryService.apply` off a real payload, so a stubbed snapshot

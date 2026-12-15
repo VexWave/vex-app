@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import { Compass, Loader2, Music, Search } from "lucide-react";
+import { libraryData } from "@/api/LibraryData";
 import { LIBRARY_QUEUE_CONTEXT, libraryService } from "@/api/LibraryService";
 import { navigationService } from "@/api/NavigationService";
 import { EmptyState } from "@/components/EmptyState";
 import { LibraryTrackRow } from "@/components/LibraryTrackRow";
 import { PendingImportRow, PendingUploadRow } from "@/components/PendingRows";
+import type { TrackSuggestion } from "@/components/SuggestionChip";
 import { SearchInput } from "@/components/SearchInput";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -36,6 +38,27 @@ export function TrackList() {
 	const tracks = library.tracks;
 	const playTrackAt = useCallback(
 		(index: number) => libraryService.play(index),
+		[],
+	);
+	const { suggestions } = useStore(libraryData);
+	const suggestionByTrack = useMemo(() => {
+		const names = new Map(playlists.playlists.map((p) => [p.id, p.name]));
+		return new Map(
+			suggestions.flatMap((s): [string, TrackSuggestion][] => {
+				const playlistName = names.get(s.playlistId);
+				return playlistName === undefined
+					? []
+					: [[s.trackId, { ...s, playlistName }]];
+			}),
+		);
+	}, [suggestions, playlists.playlists]);
+	const acceptSuggestion = useCallback(
+		(s: TrackSuggestion) =>
+			void playlistService.addTracks(s.playlistId, [s.trackId]),
+		[],
+	);
+	const dismissSuggestion = useCallback(
+		(s: TrackSuggestion) => void playlistService.dismissSuggestion(s.id),
 		[],
 	);
 
@@ -147,6 +170,9 @@ export function TrackList() {
 										onTogglePlaylist={actions.togglePlaylist}
 										onNewPlaylist={actions.newPlaylist}
 										onOpenArtist={navigationService.openArtist}
+										suggestion={suggestionByTrack.get(track.id)}
+										onAcceptSuggestion={acceptSuggestion}
+										onDismissSuggestion={dismissSuggestion}
 									/>
 								</li>
 							);

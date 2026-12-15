@@ -12,10 +12,12 @@ export type {
     CreatePlaylistParams,
     DeleteByIDParams,
     DeleteTrackParams,
+    DismissSuggestionParams,
     EditArtistParams,
     EditPlaylistParams,
     EditTrackParams,
     Library,
     Playlist,
+    Suggestion,
     Track
 } from "./models.js";

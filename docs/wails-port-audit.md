@@ -610,7 +610,7 @@ A direct port, except for where the binaries live.
 
 ### 3.14 Backend client and limits — **med**
 
-- **Client:** `backend.Client` with a `do(ctx, method, path, body, out)` core and 12 thin hand-written methods, which keep the user-facing error texts. Path builders for the binary routes mirror `trackAudioPath`/`*ImagePath` (`contract.ts:397-416`).
+- **Client:** `backend.Client` with a `do(ctx, method, path, body, out)` core and 13 thin hand-written methods, which keep the user-facing error texts. Path builders for the binary routes mirror `trackAudioPath`/`*ImagePath` (`contract.ts:397-416`).
 - **Generated types and routes:** `contract/gen.ts` (bun) writes `internal/backend/contract_gen.go` from the JSON routes of `ApiContract`: one struct per request and response schema (exported names minus `Request`/`Response`) and a typed `route[Body, Resp]` per route, with its payload kind from `metadata.body`. The methods go through the generic `call` (a transport error becomes a "server unreachable" `Failure`) or `send` (it stays raw, for `Login`, whose caller describes it with the proxy in mind; `Probe` stays raw too and skips decoding the library), so a contract change breaks `go build` at the call site, and CI fails when the file drifts.
   - **Mapping:** request schemas use `z.toJSONSchema`'s `io: "input"` (base64 stays a string), responses `io: "output"`. Optional fields get `omitzero`, so a nil slice stays out and `[]` is sent. Optional nullable fields become `Nullable[T]` (§3.3). Any other shape makes the generator throw, as do path and query parameters and any header besides `authorization` on a JSON route; only routes whose 200 is an `otherResponse` are skipped.
   - **Not generated:** `PostTrack` streams its body (§3.2) and takes the route's method and path only. `.refine` checks don't survive JSON Schema; `TestContract` still runs every recorded request through `contract/check.ts`.
@@ -751,7 +751,7 @@ internal/
   platform/                    // Command(): CREATE_NO_WINDOW + HideWindow, PATH appended last; HandOff, CopyFile, SpawnDetached, WaitExit, HelperCopies for the helper modes
   netx/                        // For(proxy): cached API + stream clients; httpproxy ProxyFunc; OnProxyConnectResponse → ProxyAuthError; Unreachable text
   busy/                        // Registry: Acquire(Kind) (release, error), QuitBlocker()
-  backend/                     // Client (12 methods), Failure error, Nullable[T], path builders, contract_gen.go (generated types, routes, limits)
+  backend/                     // Client (13 methods), Failure error, Nullable[T], path builders, contract_gen.go (generated types, routes, limits)
   session/                     // SessionService (bound): Restore, Login, Logout, SetProxy; Store = atomic.Pointer[Session] + CAS
   media/                       // loopback Server; download (shared, progressive reader); Cache (LRU); image + staged-cover routes
   library/                     // LibraryService (bound): GetLibrary, Edit/Delete Track, Artist/Playlist CRUD

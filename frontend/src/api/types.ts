@@ -118,6 +118,17 @@ export interface RemoteLibrary {
 	tracks: RemoteTrack[];
 	artists: RemoteArtist[];
 	playlists: RemotePlaylist[];
+	suggestions: RemoteSuggestion[];
+}
+
+export interface RemoteSuggestion {
+	id: string;
+	trackId: string;
+	playlistId: number;
+}
+
+export interface DismissSuggestionParams {
+	id: string;
 }
 
 export type BinaryName = "ytDlp" | "ffmpeg" | "deno";

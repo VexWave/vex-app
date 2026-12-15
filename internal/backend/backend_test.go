@@ -131,6 +131,7 @@ func TestContract(t *testing.T) {
 		c.EditPlaylist(ctx, EditPlaylist{ID: 1, Name: "P", TrackIDs: tracks, Image: set}),
 		c.EditPlaylist(ctx, EditPlaylist{ID: 1, TrackIDs: none, Image: null}),
 		c.DeletePlaylist(ctx, DeleteByID{ID: 1}),
+		c.DismissSuggestion(ctx, DismissSuggestion{ID: track}),
 	} {
 		if err != nil {
 			t.Fatalf("call %d: %v", i, err)
@@ -138,9 +139,10 @@ func TestContract(t *testing.T) {
 	}
 
 	decoded := Data{
-		Tracks:    []Track{{ID: track, Title: "T", Duration: 1000, ArtistIDs: artists, CoverURL: "/track/x/image?v=h"}},
-		Artists:   []Artist{{ID: 1, Name: "A", ImageURL: "/artist/1/image?v=h"}},
-		Playlists: []Playlist{{ID: 1, Name: "P", TrackIDs: tracks, ImageURL: "/playlist/1/image?v=h"}},
+		Tracks:      []Track{{ID: track, Title: "T", Duration: 1000, ArtistIDs: artists, CoverURL: "/track/x/image?v=h"}},
+		Artists:     []Artist{{ID: 1, Name: "A", ImageURL: "/artist/1/image?v=h"}},
+		Playlists:   []Playlist{{ID: 1, Name: "P", TrackIDs: tracks, ImageURL: "/playlist/1/image?v=h"}},
+		Suggestions: []Suggestion{{ID: track, TrackID: track, PlaylistID: 1}},
 	}
 	contracttest.Check(t, append(rec.Seen(), contracttest.Exchange{Method: "GET", Path: "/data", Response: decoded}))
 }

@@ -42,10 +42,17 @@ type Playlist struct {
 	ImageURL string   `json:"imageUrl,omitempty"`
 }
 
+type Suggestion struct {
+	ID         string `json:"id"`
+	TrackID    string `json:"trackId"`
+	PlaylistID int32  `json:"playlistId"`
+}
+
 type Library struct {
-	Tracks    []Track    `json:"tracks"`
-	Artists   []Artist   `json:"artists"`
-	Playlists []Playlist `json:"playlists"`
+	Tracks      []Track      `json:"tracks"`
+	Artists     []Artist     `json:"artists"`
+	Playlists   []Playlist   `json:"playlists"`
+	Suggestions []Suggestion `json:"suggestions"`
 }
 
 func (l *LibraryService) GetLibrary(ctx context.Context) (*Library, error) {
@@ -55,9 +62,10 @@ func (l *LibraryService) GetLibrary(ctx context.Context) (*Library, error) {
 		return nil, err
 	}
 	out := &Library{
-		Tracks:    make([]Track, 0, len(d.Tracks)),
-		Artists:   make([]Artist, 0, len(d.Artists)),
-		Playlists: make([]Playlist, 0, len(d.Playlists)),
+		Tracks:      make([]Track, 0, len(d.Tracks)),
+		Artists:     make([]Artist, 0, len(d.Artists)),
+		Playlists:   make([]Playlist, 0, len(d.Playlists)),
+		Suggestions: make([]Suggestion, 0, len(d.Suggestions)),
 	}
 	for _, t := range d.Tracks {
 		tr := Track{ID: t.ID, Title: t.Title, ArtistIDs: nonNil(t.ArtistIDs), DurationMs: t.Duration, StreamURL: l.URLs.TrackURL(t.ID)}
@@ -79,6 +87,9 @@ func (l *LibraryService) GetLibrary(ctx context.Context) (*Library, error) {
 			pl.ImageURL = l.URLs.PlaylistImageURL(p.ID, backend.ImageVersion(p.ImageURL))
 		}
 		out.Playlists = append(out.Playlists, pl)
+	}
+	for _, s := range d.Suggestions {
+		out.Suggestions = append(out.Suggestions, Suggestion(s))
 	}
 	return out, nil
 }
@@ -173,6 +184,16 @@ func (l *LibraryService) EditPlaylist(ctx context.Context, p EditPlaylistParams)
 
 func (l *LibraryService) DeletePlaylist(ctx context.Context, p DeleteByIDParams) error {
 	return l.Store.With(func(c *backend.Client) error { return c.DeletePlaylist(ctx, backend.DeleteByID{ID: p.ID}) })
+}
+
+type DismissSuggestionParams struct {
+	ID string `json:"id"`
+}
+
+func (l *LibraryService) DismissSuggestion(ctx context.Context, p DismissSuggestionParams) error {
+	return l.Store.With(func(c *backend.Client) error {
+		return c.DismissSuggestion(ctx, backend.DismissSuggestion{ID: p.ID})
+	})
 }
 
 func deref[T any](p *[]T) []T {
